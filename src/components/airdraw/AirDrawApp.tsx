@@ -68,11 +68,17 @@ export function AirDrawApp() {
         isFullscreen && "fixed inset-0 z-50"
       )}
     >
-      {/* Header */}
-      {!isFullscreen && <Header />}
+      {/* Header: always visible, fixed in fullscreen */}
+      <div
+        className={cn(isFullscreen ? "fixed top-0 left-0 w-full z-[100]" : "")}
+      >
+        <Header />
+      </div>
 
       {/* Main Content */}
-      <div className="flex-1 flex overflow-hidden">
+      <div
+        className={cn("flex-1 flex overflow-hidden", isFullscreen && "mt-14")}
+      >
         {/* Side Panel */}
         {isPanelOpen && !isFullscreen && (
           <div className="w-80 border-r border-border bg-card flex flex-col">

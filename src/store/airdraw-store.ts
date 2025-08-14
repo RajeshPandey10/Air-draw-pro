@@ -258,12 +258,17 @@ export const useAirDrawStore = create<AirDrawState>()(
         }),
         
         clearCanvas: () => set((state) => {
-          const layer = state.layers.find(l => l.id === state.activeLayerId)
-          if (layer && !layer.locked) {
-            state.undoStack.push(JSON.stringify(state.layers))
-            layer.strokes = []
-            layer.annotations = []
-            state.redoStack = []
+          let cleared = false;
+          state.layers.forEach(layer => {
+            if (!layer.locked) {
+              layer.strokes = [];
+              layer.annotations = [];
+              cleared = true;
+            }
+          });
+          if (cleared) {
+            state.undoStack.push(JSON.stringify(state.layers));
+            state.redoStack = [];
           }
         }),
         
